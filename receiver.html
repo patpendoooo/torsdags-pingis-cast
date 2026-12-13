@@ -239,7 +239,7 @@
       } else if (server === id) {
         st.innerHTML = '<span class="lbl">Serving</span>' + dots(meter);
       } else {
-        st.innerHTML = '<span class="lbl recv">Receive</span>';
+        st.innerHTML = '<span class="lbl recv">Receiving</span>';
       }
       var sc = $("score-" + side);
       var prev = side === "left" ? lastScores[left] : lastScores[right];
