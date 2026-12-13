@@ -84,6 +84,9 @@
   .arrow { width: 14vw; height: auto; color: var(--serve); display: block; }
   .arrow.flip { transform: scaleX(-1); }
   .server { font-family: var(--display); font-weight: 700; font-size: 9.4vh; line-height: 1; text-align: center; margin-top: -1.2vh; width: 100%; white-space: nowrap; padding-inline: 0.5vw; }
+  /* Serve arrow + server name (+ deuce badge) shifted up so the group centres on the screen middle. */
+  .arrow, .server, .deuce { transform: translateY(-8.3vh); }
+  .arrow.flip { transform: translateY(-8.3vh) scaleX(-1); }
   .deuce { font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; font-size: 5vh; margin-top: 2vh; padding: 0.8vh 2.4vh; border-radius: 1vh; background: var(--fg); color: #070d18; animation: text-pulse 1.1s ease-in-out infinite; }
   .over { font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; font-size: 6vh; }
   .ready { font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; font-size: 5vh; color: var(--muted); }
