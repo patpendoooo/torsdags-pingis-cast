@@ -65,9 +65,8 @@
   .can { position: absolute; bottom: 1.2vh; height: 27vh; width: auto; z-index: 3; filter: drop-shadow(0 0.8vh 1.2vh rgba(0,0,0,0.45)); }
   .panel.left .can { right: 1.2vh; }
   .panel.right .can { left: 1.2vh; }
-  .penalty { position: absolute; bottom: 1.6vh; z-index: 4; display: none; align-items: center; gap: 1vh; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; font-size: 3.2vh; padding: 1vh 2vh; border-radius: 1vh; background: var(--danger); color: #fff; }
-  .panel.left .penalty { right: 15vh; }
-  .panel.right .penalty { left: 15vh; }
+  .penalty { position: absolute; bottom: 1.6vh; z-index: 4; display: none; align-items: center; gap: 1.3vh; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; font-size: 4.2vh; padding: 1.3vh 2.6vh; border-radius: 1.3vh; background: var(--danger); color: #fff; }
+  .penalty { left: 50%; transform: translateX(-50%); }
   .panel.has-penalty .penalty { display: inline-flex; }
 
   .rail { position: relative; flex: 0 0 24vw; display: flex; flex-direction: column; align-items: center; background: var(--bg); box-shadow: inset 0.45vh 0 0 var(--line), inset -0.45vh 0 0 var(--line); z-index: 2; overflow: hidden; }
