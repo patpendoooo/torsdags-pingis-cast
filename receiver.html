@@ -38,7 +38,9 @@
   #frame { position: relative; width: 100%; height: 100%; display: flex; overflow: hidden; border-radius: 0.9vh; box-shadow: 0 0 0 0.45vh var(--line); }
 
   .panel { position: relative; flex: 1 1 0; min-width: 0; display: flex; flex-direction: column; align-items: center; background: var(--court); color: var(--fg); transition: background-color 250ms ease, color 250ms ease; }
-  .panel.matchpoint { background: var(--fg); color: #070d18; animation: mp-pulse 1.1s ease-in-out infinite; }
+  .panel.matchpoint { background: var(--fg); color: #070d18; isolation: isolate; }
+  /* Edge pulse: a static navy inset frame on a ::after overlay; only its opacity animates (compositor-friendly on older Chromecasts). */
+  .panel.matchpoint::after { content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none; box-shadow: inset 0 0 0 1.8vh rgba(7,13,24,0.5); opacity: 0; will-change: opacity; animation: mp-pulse 1.1s ease-in-out infinite; }
   .panel .head { display: flex; flex-direction: column; align-items: center; gap: 1.6vh; padding-top: 4.2vh; width: 100%; padding-inline: 1.5vw; }
   .name { font-family: var(--display); font-weight: 700; letter-spacing: 0.02em; font-size: 12.5vh; line-height: 1.1; max-width: 100%; text-align: center; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; padding-bottom: 0.4vh; }
   .name.l1 { font-size: 10.4vh; }
@@ -59,7 +61,7 @@
   .score { font-family: var(--display); font-weight: 600; font-variant-numeric: tabular-nums; line-height: 0.9; letter-spacing: -0.01em; font-size: 56vh; }
   .score.pop { animation: pop 260ms ease-out; }
   .tag { font-family: var(--display); font-weight: 600; text-transform: uppercase; letter-spacing: 0.14em; font-size: 5.4vh; min-height: 6vh; margin-top: 1.4vh; color: var(--accent); }
-  .panel.matchpoint .tag { color: #070d18; font-weight: 800; font-size: 5.6vh; letter-spacing: 0.1em; animation: text-pulse 1.1s ease-in-out infinite; }
+  .panel.matchpoint .tag { color: #070d18; font-weight: 800; font-size: 5.6vh; letter-spacing: 0.1em; transform-origin: center; animation: mp-text-pulse 1.1s ease-in-out infinite; }
   .panel.winner .tag { color: var(--accent); font-weight: 700; font-size: 6vh; }
 
   .can { position: absolute; bottom: 1.2vh; height: 27vh; width: auto; z-index: 3; filter: drop-shadow(0 0.8vh 1.2vh rgba(0,0,0,0.45)); }
@@ -104,7 +106,9 @@
 
   .hidden { display: none !important; }
   @keyframes pop { 0% { transform: scale(0.9); } 60% { transform: scale(1.05); } 100% { transform: scale(1); } }
-  @keyframes mp-pulse { 0%,100% { box-shadow: inset 0 0 0 0 transparent; } 50% { box-shadow: inset 0 0 0 1.2vh rgba(244,241,234,0.55); } }
+  @keyframes mp-pulse { 0%,100% { opacity: 0; } 50% { opacity: 1; } }
+  /* Uses the independent scale property so the has-penalty translateY on .tag is kept. */
+  @keyframes mp-text-pulse { 0%,100% { opacity: 1; scale: 1; } 50% { opacity: 0.5; scale: 1.06; } }
   @keyframes text-pulse { 0%,100% { opacity: 1; } 50% { opacity: 0.72; } }
   @media (prefers-reduced-motion: reduce) { * { animation: none !important; } }
 </style>
