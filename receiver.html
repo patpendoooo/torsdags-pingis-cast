@@ -248,7 +248,7 @@
       tag.textContent = isWinner ? "Winner" : mp ? "Match point" : "";
       var pen = s.penalties[id] || 0;
       panel.classList.toggle("has-penalty", pen > 0);
-      $("penalty-" + side).textContent = "Falcon penalty" + (pen > 1 ? " ×" + pen : "");
+      $("penalty-" + side).textContent = "Penalty" + (pen > 1 ? " ×" + pen : "");
     });
     lastScores = [s.scores[0], s.scores[1]];
 
