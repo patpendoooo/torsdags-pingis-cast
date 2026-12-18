@@ -209,6 +209,8 @@
   var state = { names: PRESETS.slice(), scores: [0, 0], penalties: [0, 0], firstServer: 0, leftPlayer: 0, status: "setup" };
 
   function num(v, d) { v = Number(v); return isFinite(v) ? Math.max(0, Math.floor(v)) : d; }
+  // Scores may be negative (a penalty can take a player below 0, as in the app); penalties stay >= 0.
+  function scoreNum(v, d) { v = Number(v); return isFinite(v) ? Math.floor(v) : d; }
   function pid(v, d) { return v === 1 || v === "1" ? 1 : v === 0 || v === "0" ? 0 : d; }
   function normalise(raw) {
     var d = raw;
@@ -222,7 +224,7 @@
     var status = d.status === "playing" || d.status === "finished" || d.status === "setup" ? d.status : state.status;
     return {
       names: [String(names[0] == null ? "" : names[0]).slice(0, 18), String(names[1] == null ? "" : names[1]).slice(0, 18)],
-      scores: [num(scores[0], 0), num(scores[1], 0)],
+      scores: [scoreNum(scores[0], 0), scoreNum(scores[1], 0)],
       penalties: [num(pen[0], 0), num(pen[1], 0)],
       firstServer: pid(d.firstServer, state.firstServer),
       leftPlayer: pid(d.leftPlayer, state.leftPlayer),
